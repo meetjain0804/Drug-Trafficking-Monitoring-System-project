@@ -1,0 +1,493 @@
+{% comment %} {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .stats, .chart-container {
+            margin-bottom: 30px;
+        }
+        .export-button {
+            margin-bottom: 20px;
+        }
+        table, th, td {
+            border: 1px solid #aaa;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📊 Drug Trafficking Monitoring Dashboard</h1>
+
+    <div class="stats">
+        <p><strong>Total Alerts:</strong> {{ total_alerts }}</p>
+    </div>
+
+    <div class="chart-container">
+        <h2>Alerts in Last 7 Days</h2>
+        <canvas id="alertsChart" width="600" height="300"></canvas>
+    </div>
+
+    <div class="chart-container">
+        <h2>📉 Alert Trend (Last 7 Days)</h2>
+        <canvas id="lineChart" width="600" height="300"></canvas>
+    </div>
+
+    <div class="chart-container">
+        <h2>🍰 Alert Distribution by Severity</h2>
+        <canvas id="pieChart" width="400" height="300"></canvas>
+    </div>
+
+    <div class="chart-container">
+        <h2>🏆 Top Chat Sources by Volume</h2>
+        <ul>
+            {% for chat in top_chats %}
+                <li>{{ chat.chat_name|default:"(Unknown)" }} - {{ chat.count }} alerts</li>
+            {% empty %}
+                <li>No chat data available.</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="chart-container">
+        <h2>📈 Severity Trend (Last 30 Days)</h2>
+        <canvas id="severityTrendChart" width="600" height="300"></canvas>
+    </div>
+    <div>
+        <h2>Top Keywords</h2>
+        <ul>
+            {% for keyword in top_keywords %}
+                <li>{{ keyword.keyword }} - {{ keyword.count }} times</li>
+            {% empty %}
+                <li>No keyword data available.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="export-button">
+        <a href="{% url 'export_alerts_csv' %}" class="btn">📥 Export Alerts to CSV</a>
+    </div>
+
+    <div>
+        <h2>Filter Alerts by Severity</h2>
+        <form method="get" action="{% url 'alert_list' %}">
+            <label for="severity">Minimum Severity:</label>
+            <select name="severity" id="severity">
+                <option value="1">1 - Low</option>
+                <option value="2">2</option>
+                <option value="3">3 - Medium</option>
+                <option value="4">4</option>
+                <option value="5">5 - High</option>
+            </select>
+            <button type="submit">Filter</button>
+        </form>
+    </div> 
+
+    <script>
+        const ctx = document.getElementById('alertsChart').getContext('2d');
+        const alertsChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: {{ chart_labels|safe }},
+                datasets: [{
+                    label: 'Alerts per Day',
+                    data: {{ chart_counts|safe }},
+                    backgroundColor: 'rgba(255, 99, 132, 0.6)',
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1 }
+                    }
+                }
+            }
+        });
+
+        <!-- Line Chart -->
+        const lineChart = new Chart(document.getElementById('lineChart'), {
+            type: 'line',
+            data: {
+                labels: {{ chart_labels|safe }},
+                datasets: [{
+                    label: 'Alert Trend',
+                    data: {{ chart_counts|safe }},
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 2,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Pie Chart
+        const pieChart = new Chart(document.getElementById('pieChart'), {
+            type: 'pie',
+            data: {
+                labels: {{ severity_labels|safe }},
+                datasets: [{
+                    data: {{ severity_data|safe }},
+                    backgroundColor: [
+                        '#4caf50', '#ff9800', '#f44336', '#2196f3', '#9c27b0'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+        //line chart(last 30 days)
+        const severityCtx = document.getElementById('severityTrendChart').getContext('2d');
+        const severityTrendChart = new Chart(severityCtx, {
+            type: 'line',
+            data: {
+                labels: {{ trend_labels|safe }},
+                datasets: [{
+                    label: 'Alert Volume',
+                    data: {{ trend_counts|safe }},
+                    fill: false,
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        stepSize: 1
+                    }
+                }
+            }
+        });
+
+    </script>
+    
+</body>
+</html>
+
+
+
+ {% endcomment %}
+
+
+
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Drug Trafficking Monitoring System</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg: #f5f7fa;
+            --text: #222;
+            --card: #fff;
+            --accent: #2c3e50;
+            --accent-hover: #1a252f;
+            --highlight: #3498db;
+            --border: #dcdde1;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            background-color: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar a:hover {
+            color: var(--highlight);
+        }
+
+        .navbar-links {
+            display: flex;
+            align-items: center;
+        }
+
+        /* ========== DASHBOARD CONTENT ========== */
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+            color: var(--accent);
+            text-align: center;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 20px;
+            color: var(--highlight);
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        canvas {
+            max-width: 100%;
+        }
+
+        .export-button a {
+            text-decoration: none;
+            background: var(--highlight);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .export-button a:hover {
+            background: #217dbb;
+        }
+
+        form label,
+        form select,
+        form button {
+            font-size: 16px;
+        }
+
+        form select,
+        form button {
+            padding: 8px 12px;
+            margin-left: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--border);
+        }
+
+        form button {
+            background-color: var(--highlight);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #217dbb;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .navbar-links {
+                margin-top: 10px;
+                flex-wrap: wrap;
+            }
+
+            .navbar a {
+                margin: 5px 10px 0 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>Drug Trafficking Monitoring System</h2>
+        <div class="navbar-links">
+            <a href="{% url 'home' %}">🏠 Home</a>
+            <a href="{% url 'dashboard' %}">📊 Dashboard</a>
+            <a href="{% url 'alert_list' %}">🚨 Alerts</a>
+            <a href="{% url 'logout' %}">🔒 Logout</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <h1>📈 Monitoring Dashboard</h1>
+
+        <div class="card">
+            <p><strong>Total Alerts:</strong> {{ total_alerts }}</p>
+        </div>
+
+        <div class="card">
+            <h2>📅 Alerts in Last 7 Days</h2>
+            <canvas id="alertsChart"></canvas>
+        </div>
+
+        <div class="card">
+            <h2>📉 Alert Trend (Line Chart)</h2>
+            <canvas id="lineChart"></canvas>
+        </div>
+
+        <div class="card">
+            <h2>🍰 Severity Distribution (Pie)</h2>
+            <canvas id="pieChart"></canvas>
+        </div> 
+
+        <div class="card">
+            <h2>🏆 Top Chat Sources</h2>
+            <ul>
+                {% for chat in top_chats %}
+                    <li>{{ chat.chat_name|default:"(Unknown)" }} - {{ chat.count }} alerts</li>
+                {% empty %}
+                    <li>No chat data available.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🔄 Alert Severity Trend (30 Days)</h2>
+            <canvas id="severityTrendChart"></canvas>
+        </div>
+
+        <div class="card">
+            <h2>🔍 Top Keywords</h2>
+            <ul>
+                {% for keyword in top_keywords %}
+                    <li>{{ keyword.keyword }} - {{ keyword.count }} times</li>
+                {% empty %}
+                    <li>No keyword data available.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card export-button">
+            <a href="{% url 'export_alerts_csv' %}">📥 Export Alerts to CSV</a>
+        </div>
+
+        <form method="get" action="{% url 'alert_list' %}" class="card">
+            <h2>🎯 Filter Alerts by Severity</h2>
+            <label for="severity">Minimum Severity:</label>
+            <select name="severity" id="severity">
+                <option value="1">1 - Low</option>
+                <option value="2">2</option>
+                <option value="3">3 - Medium</option>
+                <option value="4">4</option>
+                <option value="5">5 - High</option>
+            </select>
+            <button type="submit">Filter</button>
+        </form>
+    </div>
+
+    <!-- Chart.js Scripts -->
+    <script>
+        new Chart(document.getElementById('alertsChart'), {
+            type: 'bar',
+            data: {
+                labels: {{ chart_labels|safe }},
+                datasets: [{
+                    label: 'Alerts per Day',
+                    data: {{ chart_counts|safe }},
+                    backgroundColor: '#3498db'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1 }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('lineChart'), {
+            type: 'line',
+            data: {
+                labels: {{ chart_labels|safe }},
+                datasets: [{
+                    label: 'Alert Trend',
+                    data: {{ chart_counts|safe }},
+                    borderColor: '#e67e22',
+                    fill: false,
+                    tension: 0.3
+                }]
+            }
+        });
+
+        new Chart(document.getElementById('pieChart'), {
+            type: 'pie',
+            data: {
+                labels: {{ severity_labels|safe }},
+                datasets: [{
+                    data: {{ severity_data|safe }},
+                    backgroundColor: ['#2ecc71', '#f1c40f', '#e74c3c', '#3498db', '#9b59b6']
+                }]
+            }
+        });
+
+        new Chart(document.getElementById('severityTrendChart'), {
+            type: 'line',
+            data: {
+                labels: {{ trend_labels|safe }},
+                datasets: [{
+                    label: 'Alert Volume',
+                    data: {{ trend_counts|safe }},
+                    borderColor: '#1abc9c',
+                    fill: false,
+                    tension: 0.4
+                }]
+            }
+        });
+    </script>
+</body>
+</html>
+

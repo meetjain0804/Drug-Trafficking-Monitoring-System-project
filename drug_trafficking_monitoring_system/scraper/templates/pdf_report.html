@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>PDF Alert Report</title>
+</head>
+<body>
+    <h1>Drug Trafficking Alerts Report</h1>
+    <p><strong>Total Alerts:</strong> {{ total_alerts }}</p>
+
+    <h2>Top Keywords</h2>
+    <ul>
+        {% for keyword in top_keywords %}
+            <li>{{ keyword.keyword }} - {{ keyword.count }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Recent Alerts</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Keyword</th>
+                <th>Message</th>
+                <th>Severity</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            {% for alert in alerts %}
+                <tr>
+                    <td>{{ alert.date_detected }}</td>
+                    <td>{{ alert.keyword }}</td>
+                    <td>{{ alert.message_text }}</td>
+                    <td>{{ alert.severity }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

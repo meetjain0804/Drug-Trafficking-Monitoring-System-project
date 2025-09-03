@@ -1,0 +1,407 @@
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
+    <title>Alerts | Drug Trafficking Monitor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f3f3f3;
+        }
+        .filter-form {
+            margin-bottom: 20px;
+        }
+        .export-button {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚨 Detected Telegram Alerts</h1>
+
+    <form method="get" class="filter-form">
+        <label for="severity">Filter by Severity:</label>
+        <select name="severity" onchange="this.form.submit()">
+            <option value="">All</option>
+            <option value="1" {% if request.GET.severity == '1' %}selected{% endif %}>Low</option>
+            <option value="3" {% if request.GET.severity == '3' %}selected{% endif %}>Medium</option>
+            <option value="5" {% if request.GET.severity == '5' %}selected{% endif %}>High</option>
+        </select>
+    </form>
+
+    <div class="export-button">
+        <a href="{% url 'export_alerts_csv' %}">📥 Export Alerts to CSV</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Keyword</th>
+                <th>Message</th>
+                <th>Sender</th>
+                <th>Telegram ID</th>
+                <th>Chat</th>
+                <th>Severity</th>
+                <th>Entities</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for alert in alerts %}
+                <tr>
+                    <td>{{ alert.date_detected }}</td>
+                    <td>{{ alert.keyword }}</td>
+                    <td>{{ alert.message_text }}</td>
+                    <td>{{ alert.sender_username }}</td>
+                    <td>{{ alert.telegram_id }}</td>
+                    <td>{{ alert.chat_name }}</td>
+                    <td>{{ alert.severity }}</td>
+                    <td>
+                        {% if alert.entities %}
+                            {% for entity in alert.entities %}
+                                <span><strong>{{ entity.label }}:</strong> {{ entity.text }}</span><br>
+                            {% endfor %}
+                        {% else %}
+                            <em>No entities</em>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="7">No alerts found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
+ {% endcomment %}
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Alerts | Drug Trafficking Monitor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --bg: #f5f5f5;
+            --text: #222;
+            --card: #fff;
+            --accent: #2e86de;
+            --border: #ddd;
+        }
+
+        body.dark {
+            --bg: #121212;
+            --text: #f5f5f5;
+            --card: #1e1e1e;
+            --accent: #48a9f8;
+            --border: #444;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        header {
+            background-color: var(--accent);
+            padding: 20px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        
+        .theme-toggle button {
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .filter-form {
+            margin-bottom: 20px;
+        }
+
+        .filter-form label {
+            font-weight: bold;
+        }
+
+        select {
+            padding: 6px 10px;
+            margin-left: 10px;
+            border-radius: 6px;
+        }
+
+        .export-button {
+            margin-bottom: 20px;
+        }
+
+        .export-button a {
+            text-decoration: none;
+            padding: 8px 14px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 6px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--card);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: background 0.3s;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        td em {
+            color: #888;
+        }
+
+        td span {
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead tr {
+                display: none;
+            }
+
+            td {
+                padding: 10px;
+                border: none;
+                border-bottom: 1px solid var(--border);
+                position: relative;
+            }
+
+            td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                display: block;
+                margin-bottom: 5px;
+            }
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2c3e50;
+            padding: 10px 20px;
+            color: white;
+            border-radius: 8px;
+            flex-wrap: wrap;
+            {% comment %} margin-bottom: 20px; {% endcomment %}
+        }
+        .navbar a {
+            color: white;
+            {% comment %} margin-left: 20px; {% endcomment %}
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+        .navbar-left h2 {
+            margin: 0;
+        }
+
+        .navbar-right {
+            display: flex;
+            gap: 15px;
+        }
+        @media screen and (max-width: 768px) {
+            .navbar-right {
+                flex-direction: column;
+                width: 100%;
+                display: none;
+                margin-top: 10px;
+            }
+
+            .navbar-right.show {
+                display: flex;
+            }
+
+            .navbar-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+{% comment %} <header>
+    <h1>🚨 Detected Telegram Alerts</h1>
+    <div class="theme-toggle">
+        <button onclick="toggleTheme()">🌗 Toggle Theme</button>
+    </div>
+</header> {% endcomment %}
+
+<nav class="navbar">
+    <div class="navbar-left">
+        <h2>Drug Trafficking Monitoring System</h2>
+    </div>
+    <div class="navbar-right">
+        <a href="{% url 'home' %}">🏠 Home</a>
+        <a href="/dashboard">📊 Dashboard</a>
+        <a href="/alerts">🚨 Alerts</a>
+        <a href="/logout">🔓 Logout</a>
+
+    </div>
+</nav>
+<hr>
+
+
+<div class="container">
+    <form method="get" class="filter-form">
+        <label for="severity">Filter by Severity:</label>
+        <select name="severity" onchange="this.form.submit()">
+            <option value="">All</option>
+            <option value="1" {% if request.GET.severity == '1' %}selected{% endif %}>Low</option>
+            <option value="3" {% if request.GET.severity == '3' %}selected{% endif %}>Medium</option>
+            <option value="5" {% if request.GET.severity == '5' %}selected{% endif %}>High</option>
+        </select>
+
+        <label for="keyword" style="margin-left: 20px;">Keyword:</label>
+        <input type="text" name="keyword" value="{{ request.GET.keyword }}" placeholder="e.g. cocaine" />
+
+        <label for="start_date" style="margin-left: 20px;">Start Date:</label>
+        <input type="date" name="start_date" value="{{ request.GET.start_date }}"/>
+
+        <label for="end_date" style="margin-left: 20px;">End Date:</label>
+        <input type="date" name="end_date" value="{{ request.GET.end_date }}"/>
+
+        <button type="submit" style="margin-left: 10px;">🔍 Filter</button>
+    </form>
+
+    <div class="export-button">
+        <a href="{% url 'export_alerts_csv' %}">📥 Export Alerts to CSV</a>
+        <a href="{% url 'download_pdf' %}">📥 Download_Pdf</a>
+
+    </div>
+    
+
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Keyword</th>
+                <th>Message</th>
+                <th>Sender</th>
+                <th>Telegram ID</th>
+                <th>Chat</th>
+                <th>Severity</th>
+                <th>Entities</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for alert in alerts %}
+                <tr>
+                    <td data-label="Date">{{ alert.date_detected }}</td>
+                    <td data-label="Keyword">{{ alert.keyword }}</td>
+                    <td data-label="Message">{{ alert.message_text }}</td>
+                    <td data-label="Sender">{{ alert.sender_username }}</td>
+                    <td data-label="Telegram ID">{{ alert.telegram_id }}</td>
+                    <td data-label="Chat">{{ alert.chat_name }}</td>
+                    <td data-label="Severity">{{ alert.severity }}</td>
+                    <td data-label="Entities">
+                        {% if alert.entities %}
+                            {% for entity in alert.entities %}
+                                <span><strong>{{ entity.label }}:</strong> {{ entity.text }}</span>
+                            {% endfor %}
+                        {% else %}
+                            <em>No entities</em>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="8" style="text-align:center;"><em>No alerts found.</em></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<footer>
+    &copy; {{ now|date:"Y" }} Drug Trafficking Monitor | Built with Django
+</footer>
+
+<script>
+    // Apply saved theme
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark');
+    }
+
+    function toggleTheme() {
+        document.body.classList.toggle('dark');
+        const theme = document.body.classList.contains('dark') ? 'dark' : 'light';
+        localStorage.setItem('theme', theme);
+    }
+    function toggleNavbar() {
+        var links = document.getElementById("navbarLinks");
+        links.classList.toggle("show");
+    }
+</script>
+
+</body>
+</html>
+

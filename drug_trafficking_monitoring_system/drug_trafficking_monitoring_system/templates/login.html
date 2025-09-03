@@ -1,0 +1,357 @@
+{% comment %} <h2>Login</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Login</button>
+</form> {% endcomment %}
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Drug Trafficking Monitor</title>
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --text-color: #333;
+            --input-bg: white;
+            --input-border: #ccc;
+            --button-bg: #4CAF50;
+            --button-hover: #45a049;
+            --card-bg: white;
+        }
+
+        body.dark {
+            --bg-color: #121212;
+            --text-color: #f0f0f0;
+            --input-bg: #1e1e1e;
+            --input-border: #444;
+            --button-bg: #3cb371;
+            --button-hover: #2e8b57;
+            --card-bg: #1c1c1c;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .login-container {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            transition: background 0.3s ease;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            padding: 12px;
+            margin-bottom: 20px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-color);
+        }
+
+        button[type="submit"] {
+            background-color: var(--button-bg);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--button-hover);
+        }
+
+        .errorlist {
+            color: red;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .theme-toggle {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .theme-toggle button {
+            background: none;
+            border: 1px solid var(--text-color);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s ease;
+        }
+
+        .theme-toggle button:hover {
+            background: var(--text-color);
+            color: var(--bg-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>🔒 Login</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Login</button>
+        </form>
+        <div class="register-link" style="text-align: center; margin-top: 10px;">
+            <a href="{% url 'register' %}" style="color: var(--text-color); text-decoration: underline;">Don't have an account? Register</a>
+        </div>
+
+        <div class="theme-toggle">
+            <button onclick="toggleTheme()">🌗 Toggle Theme</button>
+        </div>
+    </div>
+
+    <script>
+        // Check and apply saved theme
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark");
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+            const theme = document.body.classList.contains("dark") ? "dark" : "light";
+            localStorage.setItem("theme", theme);
+        }
+    </script>
+</body>
+</html> {% endcomment %}
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Drug Trafficking Monitor</title>
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --text-color: #333;
+            --input-bg: white;
+            --input-border: #ccc;
+            --button-bg: #4CAF50;
+            --button-hover: #45a049;
+            --card-bg: white;
+            --nav-bg: #ffffff;
+            --nav-link: #333;
+        }
+
+        body.dark {
+            --bg-color: #121212;
+            --text-color: #f0f0f0;
+            --input-bg: #1e1e1e;
+            --input-border: #444;
+            --button-bg: #3cb371;
+            --button-hover: #2e8b57;
+            --card-bg: #1c1c1c;
+            --nav-bg: #1c1c1c;
+            --nav-link: #f0f0f0;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .navbar {
+            background-color: var(--nav-bg);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: background 0.3s ease;
+        }
+
+        .navbar h1 {
+            margin: 0;
+            font-size: 20px;
+            color: var(--nav-link);
+        }
+
+        .navbar a {
+            color: var(--nav-link);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 15px;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .login-container {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            margin: 60px auto; /* Added margin for navbar spacing */
+            transition: background 0.3s ease;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            padding: 12px;
+            margin-bottom: 20px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-color);
+        }
+
+        button[type="submit"] {
+            background-color: var(--button-bg);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--button-hover);
+        }
+
+        .errorlist {
+            color: red;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .theme-toggle {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .theme-toggle button {
+            background: none;
+            border: 1px solid var(--text-color);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s ease;
+        }
+
+        .theme-toggle button:hover {
+            background: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .register-link a {
+            color: var(--text-color);
+            font-size: 14px;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <h1>🚨 Drug Monitor</h1>
+        <div>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        </div>
+    </div>
+
+    <!-- Login Form -->
+    <div class="login-container">
+        <h2>🔒 Login</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Login</button>
+        </form>
+        <div class="theme-toggle">
+            <button onclick="toggleTheme()">🌗 Toggle Theme</button>
+        </div>
+        <div class="register-link">
+            <a href="{% url 'register' %}">Don't have an account? Register here</a>
+        </div>
+    </div>
+
+    <script>
+        // Check and apply saved theme
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark");
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+            const theme = document.body.classList.contains("dark") ? "dark" : "light";
+            localStorage.setItem("theme", theme);
+        }
+    </script>
+</body>
+</html>
