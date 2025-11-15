@@ -19,8 +19,8 @@ django.setup()
 from scraper.models import TelegramAlert,AlertKeyword
 
 
-API_ID = 22079026
-API_HASH = '07f8d28fdcfb8009989ee8a316a1f1af'
+API_ID = 'Your API ID'
+API_HASH = 'Your API Hash'
 SESSION_NAME = 'anon'
 
 client = TelegramClient(SESSION_NAME, API_ID, API_HASH)

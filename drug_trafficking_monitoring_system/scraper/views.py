@@ -13,6 +13,7 @@ from django.template.loader import get_template
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.utils.dateparse import parse_date
+#from xhtml2pdf import pisa
 
 
 

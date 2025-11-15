@@ -1,184 +1,6 @@
+
+{% comment %} MAin Part {% endcomment %}
 {% comment %} <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OG Demo</title>
-    <style>
-        *{
-            margin: 0%;
-            padding: 0%;
-            font-family: Poppins, sans-serif;
-        }
-
-        header{
-            width: 100%;
-            align-items: center;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .logo{
-            width: auto;
-            float: left;
-            font-size: 2em;
-            color: #5fcf80;
-            padding-left: 80px;
-            padding-top: 20px;
-            user-select: none;
-        }
-
-        .menu{
-        
-        float: right;
-        }
-
-        .menu ul{
-            text-align: right;
-        }
-
-
-        .menu ul li{
-            display: inline-block;
-            padding-top: 25px;
-            padding-right: 100px;
-        }
-
-        .menu ul li a{
-            font-size: large;
-            text-decoration: none;
-            padding: 20px;
-            color: black;
-            transition-duration: 0.5s;
-        }
-
-        .menu ul li a:hover{
-            color: #5fcf80;
-            transition-duration: 0.5s;
-        }
-
-        .menu select{
-            border: none;
-            color: black;
-            font-size: large;
-            padding: 10px;
-            transition-duration: 0.5s;
-        }
-
-        .menu select:hover{
-            color: #5fcf80;
-            transition-duration: 0.5s;
-        }
-
-
-
-        .menu ul li button{
-            margin-left: 7px;
-            color: white;
-            background-color: #5fcf80;
-            width: 120px;
-            height: 35px;
-            border-radius: 17px;
-            border: none;
-            transition-duration: 0.5s;
-        }
-        .menu ul li button:hover{
-            cursor: pointer;
-            opacity: 0.8;
-            transition-duration: 0.5s;
-        }
-
-        .img{
-            margin-top: 40px;
-            width: auto;
-            height: 550px;
-            background-image: url(https://wallpapercave.com/wp/wp9291391.jpg);
-            background-size: cover;
-            background-position-x: center;
-            background-position-y: center;
-        }
-        .img h1{
-            font-size: 3em;
-            color: #5fcf80;
-            padding-left: 120px;
-            padding-top: 180px;
-        }
-        .img h2{
-            margin-top: 3px;
-            font-weight: normal;
-            color: white;
-            padding-left: 120px;
-        
-        }
-
-        .img button{
-            margin-left: 150px;
-            color: white;
-            background: transparent;
-            width: 150px;
-            height: 43px;
-            border-radius: 22px;
-            border-color: white;
-            border-style: solid;
-            border-width: 3px;
-            cursor: pointer;
-            transition-duration: 0.5s;
-        }
-
-        .img button:hover{
-            transition-duration: 0.5s;
-            background-color: #5fcf80;
-            border-color: #5fcf80;
-        }
-    </style>
-</head>
-<body>
-    <header>
-        <div class="logo">
-            <strong>
-                DTMS
-            </strong>
-        </div>
-
-        <div class="menu">
-            <ul>
-                <li>
-                    <a href="#">Home</a>
-                    <a href="#">About</a>
-                    <a href="/alerts">alert</a>
-                    <a href="/login">admin</a>
-                    <a href="/dashboard">dashboard</a>
-                    <a href="#">details</a>
-                    <a href="#">Contect us</a>
-                    <button >login</button>
-                 </li>
-           </ul>        
-        </div>
-    </header>
-
-    <div class="img">
-        <h1> 
-            Precision in Detection,<br>
-            Protection in Action. <br>
-        </h1>
-
-        <h2>
-           Help us in detecting and preventing the spread of drugs by reporting.
-        </h2>
-<br><br>
-        <button>Report</button>
-    </div>
-</body>
-</html> {% endcomment %}
-
-
-
-
-
-
-
-
-<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -413,4 +235,273 @@
 </script>
 
 </body>
+</html> {% endcomment %}
+
+
+
+
+
+
+{% comment %} OM {% endcomment %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Drug Trafficking Monitoring System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    {% load static %}
+
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --text-color: #333;
+            --card-bg: white;
+            --nav-bg: #fff;
+            --nav-link-color: #555;
+            --primary-color: #2e86de;
+            --secondary-color: #1e90ff;
+        }
+
+        body.dark {
+            --bg-color: #121212;
+            --text-color: #f0f0f0;
+            --card-bg: #1c1c1c;
+            --nav-bg: #1c1c1c;
+            --nav-link-color: #f0f0f0;
+            --primary-color: #1e90ff;
+            --secondary-color: #2e86de;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-image: url('https://st3.depositphotos.com/7865540/15442/i/600/depositphotos_154428924-stock-photo-drug-law-concept.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .navbar {
+            background-color: var(--nav-bg);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            user-select: none;
+        }
+
+        .navbar nav a {
+            color: var(--nav-link-color);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .navbar nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            /* Updated background image URL to use a local static file */
+            background-image: url('{% static "images/home.png" %}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.2em;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #1e6fb6;
+            transform: translateY(-2px);
+        }
+
+        .features-section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle-btn {
+            cursor: pointer;
+            padding: 8px 12px;
+            border: 1px solid var(--nav-link-color);
+            background: none;
+            color: var(--nav-link-color);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle-btn:hover {
+            background-color: var(--nav-link-color);
+            color: var(--nav-bg);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">DTMS</div>
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            {% if user.is_authenticated %}
+            <a href="/dashboard">Dashboard</a>
+            <a href="/alerts">Alerts</a>
+            <a href="/login">Login</a>
+            {% else %}
+            <a href="/login">Login</a>
+            {% comment %} <a href="">Register</a> {% endcomment %}
+            {% endif %}
+            <button class="theme-toggle-btn" onclick="toggleTheme()">🌗</button>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>Precision in Detection,<br>Protection in Action.</h1>
+                <p>Help us in detecting and preventing the spread of drugs by reporting.</p>
+
+            </div>
+        </div>
+
+        <div class="features-section">
+            <h2>Key System Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Real-time Monitoring</h3>
+                    <p>Leverage our system's real-time scanning capabilities to monitor a variety of online data sources
+                        for suspicious activity.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>AI-Powered Analysis</h3>
+                    <p>Our machine learning models classify messages, score severity, and extract key entities to
+                        provide actionable intelligence.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Comprehensive Reporting</h3>
+                    <p>Access historical data, generate detailed PDF reports, and export alert history to CSV for
+                        further analysis.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2025 Drug Trafficking Monitoring System | Built with Django
+    </footer>
+
+    <script>
+        // Apply saved theme
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark');
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            const theme = document.body.classList.contains('dark') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+        }
+    </script>
+</body>
+
 </html>
